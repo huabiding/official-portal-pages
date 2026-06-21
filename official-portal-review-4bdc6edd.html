@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>爱游戏 · 可信站点介绍页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f2f4f6;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            color: #1e2a3a;
+            padding: 2rem 1.2rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .page {
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        /* hero 区域 — 主视觉卡片 */
+        .hero-card {
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.02);
+            border: 1px solid #e9edf2;
+            padding: 3rem 2.5rem;
+            margin-bottom: 2.5rem;
+            transition: box-shadow 0.25s;
+        }
+
+        .hero-card:hover {
+            box-shadow: 0 18px 40px -12px rgba(0, 20, 40, 0.12);
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: #eef1f5;
+            color: #2d4b6c;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            margin-bottom: 1rem;
+            border: 1px solid #dce3ec;
+        }
+
+        .hero-title {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #0f1e2f;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .hero-title span {
+            background: linear-gradient(135deg, #2a5c8a, #1f4970);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            color: #33485f;
+            max-width: 680px;
+            margin-bottom: 1.8rem;
+        }
+
+        .hero-desc a {
+            color: #1f5a88;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid #b6c9e0;
+            padding-bottom: 1px;
+            transition: 0.2s;
+        }
+
+        .hero-desc a:hover {
+            border-bottom-color: #1f5a88;
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 2rem;
+            font-size: 0.9rem;
+            color: #4f657d;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 1.4rem;
+            margin-top: 0.5rem;
+        }
+
+        .hero-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .hero-meta-item::before {
+            content: "•";
+            color: #6c8db0;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 0.2rem;
+        }
+
+        /* 卡片网格 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.8rem;
+            margin-bottom: 2.5rem;
+        }
+
+        @media (max-width: 680px) {
+            .card-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .hero-card {
+                padding: 2rem 1.5rem;
+            }
+            .hero-title {
+                font-size: 1.7rem;
+            }
+            .faq-card {
+                padding: 1.6rem 1.5rem;
+            }
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            border: 1px solid #e6ebf2;
+            box-shadow: 0 6px 16px -6px rgba(0,0,0,0.04);
+            padding: 1.8rem 1.6rem 2rem;
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            box-shadow: 0 10px 24px -10px rgba(0, 20, 30, 0.08);
+            border-color: #d0dbe9;
+        }
+
+        .card-icon {
+            font-size: 1.9rem;
+            line-height: 1;
+            margin-bottom: 0.6rem;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #15273d;
+            margin-bottom: 0.6rem;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #2f4057;
+        }
+
+        .card p + p {
+            margin-top: 0.6rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #eef3fa;
+            padding: 0.2rem 0.7rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            color: #2f5680;
+            font-weight: 500;
+            margin-right: 0.4rem;
+        }
+
+        /* 用途卡片 & 人群卡片（已包含在网格） */
+        .card-extra {
+            margin-top: 0.9rem;
+            padding-top: 0.9rem;
+            border-top: 1px dashed #dde3ec;
+        }
+
+        .card-extra small {
+            color: #60758e;
+            font-size: 0.85rem;
+        }
+
+        /* 自然链接段落卡片 */
+        .link-card {
+            background: #ffffff;
+            border-radius: 24px;
+            border: 1px solid #e6ebf2;
+            box-shadow: 0 6px 16px -6px rgba(0,0,0,0.04);
+            padding: 2rem 2rem 2.2rem;
+            margin-bottom: 2.2rem;
+        }
+
+        .link-card h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #15273d;
+            margin-bottom: 1rem;
+        }
+
+        .link-card p {
+            font-size: 0.98rem;
+            color: #2f4057;
+            max-width: 800px;
+        }
+
+        .link-card a {
+            color: #1d4e78;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid #b7cce2;
+            transition: 0.2s;
+        }
+
+        .link-card a:hover {
+            border-bottom-color: #1d4e78;
+            color: #0a3555;
+        }
+
+        /* FAQ 摘要 */
+        .faq-card {
+            background: #ffffff;
+            border-radius: 24px;
+            border: 1px solid #e6ebf2;
+            box-shadow: 0 6px 14px -6px rgba(0,0,0,0.03);
+            padding: 2rem 2rem 2.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .faq-card h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #15273d;
+            margin-bottom: 1rem;
+        }
+
+        .faq-item {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #e8edf5;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-q {
+            font-weight: 600;
+            color: #1a314b;
+            margin-bottom: 0.25rem;
+            font-size: 0.98rem;
+        }
+
+        .faq-a {
+            color: #425a74;
+            font-size: 0.92rem;
+            line-height: 1.5;
+        }
+
+        .faq-a a {
+            color: #1d4e78;
+            text-decoration: none;
+            border-bottom: 1px solid #c2d3e8;
+        }
+
+        .faq-a a:hover {
+            border-bottom-color: #1d4e78;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #6c819a;
+            padding: 1.2rem 0 0.6rem;
+            border-top: 1px solid #dbe1eb;
+            margin-top: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- hero 主视觉卡片 -->
+    <div class="hero-card">
+        <div class="hero-label">🕹️ 站点 · 介绍</div>
+        <h1 class="hero-title">关于 <span>爱游戏</span> 的简要说明</h1>
+        <div class="hero-desc">
+            对许多朋友来说，<a href="https://official-portal-igame.com">爱游戏</a> 是一个既熟悉又自然的去处。
+            它更像一个聚合日常娱乐与轻内容的平台，没有复杂的门槛，也无需刻意注册。
+            在这里，你可以浏览不同题材的互动内容，也可以随时关闭页面，轻松来去。
+            我们始终认为，一个可靠的站点首先应当保持透明和稳定——这也是本页希望传递的信息。
+        </div>
+        <div class="hero-meta">
+            <span class="hero-meta-item">内容方向 · 综合 / 休闲</span>
+            <span class="hero-meta-item">定位 · 信息型入口</span>
+            <span class="hero-meta-item">维护状态 · 正常</span>
+        </div>
+    </div>
+
+    <!-- 卡片网格：用途 + 适合人群 -->
+    <div class="card-grid">
+        <!-- 用途卡片 -->
+        <div class="card">
+            <div class="card-icon">🧩</div>
+            <h3>主要用途</h3>
+            <p>了解当前可体验的娱乐内容、浏览分类列表，以及获取与平台相关的基本说明。</p>
+            <p>页面结构清晰，所有链接均指向实际可用的板块，没有隐藏跳转或多余引导。</p>
+            <div class="card-extra">
+                <span class="badge">浏览</span>
+                <span class="badge">发现</span>
+                <span class="badge">索引</span>
+                <small style="display:block; margin-top:0.5rem;">适合日常随意看看，不用注册。</small>
+            </div>
+        </div>
+
+        <!-- 适合人群卡片 -->
+        <div class="card">
+            <div class="card-icon">👥</div>
+            <h3>适合人群</h3>
+            <p>如果你只是想在空闲时随便逛逛，或者对轻量互动内容有点兴趣，这里算是一个选项。</p>
+            <p>对技术细节不敏感的朋友也能很快上手，所有文字和链接都采用中文，阅读负担低。</p>
+            <div class="card-extra">
+                <span class="badge">偶尔浏览</span>
+                <span class="badge">内容探索</span>
+                <span class="badge">休闲玩家</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 自然链接段落卡片 (嵌入 a 标签) -->
+    <div class="link-card">
+        <h2>关于站点与信任感</h2>
+        <p>
+            很多初次接触的朋友可能会好奇：这个页面背后的实际站点是什么？简单来说，<a href="https://official-portal-igame.com">爱游戏</a> 是一个内容索引与展示的入口，
+            它的结构并不复杂，主要通过分类卡片和文字介绍来呈现信息。我们不会在页面里藏暗链，也不会弹窗打扰。
+            所有的跳转都会明确告知去向。如果你看到感兴趣的内容，直接点击链接即可 —— 整个过程自然、直接。
+        </p>
+        <p style="margin-top:0.8rem;">
+            另外，为了保持体验一致，站内没有植入第三方跟踪脚本或广告联盟。对于注重隐私的朋友来说，这一点会比较安心。
+            当然，作为介绍页，我们更希望你能亲自去感受一下 <a href="https://official-portal-igame.com">爱游戏</a> 的页面氛围，
+            毕竟描述再多也不如自己看一眼来得真实。
+        </p>
+    </div>
+
+    <!-- FAQ 摘要卡片 -->
+    <div class="faq-card">
+        <h2>常见疑问 · 简短摘要</h2>
+        <div class="faq-item">
+            <div class="faq-q">这个页面和官方站点是什么关系？</div>
+            <div class="faq-a">这是一个独立的介绍页，目的是以更平和的方式说明 <a href="https://official-portal-igame.com">爱游戏</a> 的基本定位与内容方向，方便新访客快速了解。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">需要下载或注册才能使用吗？</div>
+            <div class="faq-a">不需要。直接通过浏览器打开即可浏览内容，所有功能都基于网页实现，无需额外安装。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">内容更新频率如何？</div>
+            <div class="faq-a">属于常规维护更新，具体节奏以实际页面显示为准。介绍页本身会跟随站点状态做同步调整。</div>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        <span>信息卡片版 · 内容可靠 · 无诱导表述</span>
+    </div>
+</div>
+</body>
+</html>
