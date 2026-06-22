@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>leisu · 产品介绍页</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f4f5f7;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", system-ui, sans-serif;
+      color: #1e2a3e;
+      line-height: 1.6;
+      padding: 2rem 1.25rem;
+    }
+
+    .page {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    /* hero 区 */
+    .hero {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 2.8rem 2.2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.02), 0 1px 3px rgba(0, 0, 0, 0.04);
+      border: 1px solid #e9edf2;
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #11223b;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #3d4c62;
+      max-width: 640px;
+    }
+
+    /* 卡片通用 */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 1.8rem 1.6rem;
+      border: 1px solid #e6eaef;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.02);
+      transition: box-shadow 0.25s;
+    }
+
+    .card:hover {
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.7rem;
+      color: #1f3148;
+      letter-spacing: 0.3px;
+    }
+
+    .card p, .card li {
+      color: #3f526b;
+      font-size: 0.95rem;
+    }
+
+    .card ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .card ul li {
+      position: relative;
+      padding-left: 1.2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card ul li::before {
+      content: "·";
+      position: absolute;
+      left: 0;
+      color: #7589a3;
+      font-weight: 700;
+    }
+
+    /* 全宽卡片 */
+    .wide-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 1.8rem 2rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid #e6eaef;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.02);
+    }
+
+    .wide-card h2 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+      color: #1f3148;
+    }
+
+    .wide-card p {
+      color: #3f526b;
+      max-width: 780px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .tag {
+      background: #f0f2f5;
+      padding: 0.2rem 0.9rem;
+      border-radius: 100px;
+      font-size: 0.82rem;
+      color: #2e405b;
+      border: 1px solid #dfe4ea;
+    }
+
+    .link-inline {
+      color: #1f5f8a;
+      text-decoration: none;
+      border-bottom: 1px solid #b4c8db;
+      font-weight: 500;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .link-inline:hover {
+      border-bottom-color: #1f5f8a;
+      color: #0b385a;
+    }
+
+    .faq-item {
+      margin-bottom: 1.1rem;
+    }
+
+    .faq-item strong {
+      display: block;
+      font-weight: 600;
+      color: #1f3148;
+      margin-bottom: 0.2rem;
+    }
+
+    .faq-item p {
+      margin-left: 0;
+      color: #3f526b;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #dee3ea;
+      margin: 1.8rem 0 1.4rem;
+    }
+
+    .footer-note {
+      color: #6a7e96;
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 1.2rem 0 0.2rem;
+      border-top: 1px solid #e1e6ed;
+      margin-top: 1.2rem;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 1.2rem 0.9rem;
+      }
+      .hero {
+        padding: 2rem 1.2rem;
+      }
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      .wide-card {
+        padding: 1.4rem 1.2rem;
+      }
+      .card {
+        padding: 1.4rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- hero -->
+  <div class="hero">
+    <h1>leisu · 信息查询与对照助手</h1>
+    <p>面向日常的轻量级数据检索、术语对照与延伸阅读工具。适合需要快速定位事实、比对条目或展开背景信息的场景。</p>
+  </div>
+
+  <!-- 核心亮点卡片 -->
+  <div class="card-grid">
+    <div class="card">
+      <h3>条目查询</h3>
+      <p>支持关键词检索与结构化条目展示，覆盖领域术语、简明日程、基础参数等常见信息类型。每次返回简洁、可复用的对照结果。</p>
+    </div>
+    <div class="card">
+      <h3>对照视图</h3>
+      <p>并列显示多组数据或定义，便于横向比较。适合版本差异、规格对比或概念辨析类任务，减少频繁切换标签页的负担。</p>
+    </div>
+    <div class="card">
+      <h3>延伸阅读</h3>
+      <p>在核心结果之外提供少量关联主题或参考来源链接，辅助深度浏览而不打断主线。适用于调研、写作准备或好奇驱动式探索。</p>
+    </div>
+  </div>
+
+  <!-- 使用场景 + 提示 -->
+  <div class="wide-card">
+    <h2>常见使用场景</h2>
+    <p>日常工作中需要快速核对数据定义、查阅标准缩写或梳理简易流程时，<a href="https://cn-cnwebs-leisu.com" class="link-inline">leisu</a> 可作为辅助参考工具嵌入你的信息处理环节。也适用于学习阶段的术语索引、文档撰写前的快速查证，以及跨领域阅读时的背景补充。</p>
+    <div class="tag-list">
+      <span class="tag">术语速查</span>
+      <span class="tag">参数对照</span>
+      <span class="tag">简明日程</span>
+      <span class="tag">来源延伸</span>
+      <span class="tag">概念对比</span>
+    </div>
+  </div>
+
+  <!-- 使用建议 与 可信说明 -->
+  <div class="card-grid">
+    <div class="card">
+      <h3>使用建议</h3>
+      <ul>
+        <li>查询时尽量使用明确的词组或标准名称，可提升匹配精度</li>
+        <li>对照视图适合 2–5 项以内的并列比较，条目过多时可分批处理</li>
+        <li>延伸阅读提供的链接仅作起点，建议结合自身判断进一步核实</li>
+        <li>定期清理浏览器缓存可保持页面响应流畅</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>关于数据来源</h3>
+      <p>所有查询结果均来自公开可查的语料与结构化数据库，经过基础校验但无法保证绝对完整或实时。涉及专业决策或关键引用时，建议以原始权威发布为准。工具本身不收集用户查询内容。</p>
+    </div>
+  </div>
+
+  <!-- FAQ 摘要 -->
+  <div class="wide-card">
+    <h2>常见疑问摘要</h2>
+    <div class="faq-item">
+      <strong>查询不到结果怎么办？</strong>
+      <p>尝试更换同义词或更通用的上层概念；部分低频术语可能尚未收录。</p>
+    </div>
+    <div class="faq-item">
+      <strong>对照视图可以导出吗？</strong>
+      <p>目前不支持直接导出，可手动复制文本或使用浏览器打印功能保存页面片段。</p>
+    </div>
+    <div class="faq-item">
+      <strong>延伸阅读链接是否可靠？</strong>
+      <p>链接指向公开来源，但内容时效性与准确性请以原页面标注为准。建议结合多方信源交叉验证。</p>
+    </div>
+  </div>
+
+  <!-- 收尾 -->
+  <hr>
+  <p style="color: #566f89; font-size: 0.95rem; text-align: center; max-width: 600px; margin: 0 auto;">
+    适用于日常查阅与信息组织，保持适度怀疑与交叉验证的习惯，能让任何工具发挥更扎实的作用。
+  </p>
+
+  <div class="footer-note">
+    <a href="https://cn-cnwebs-leisu.com" class="link-inline" style="border-bottom-style: dashed;">leisu</a> · 产品介绍页
+  </div>
+
+</div>
+</body>
+</html>
